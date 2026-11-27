@@ -35,8 +35,15 @@ async function signOut() {
   <header v-if="user" class="app-header">
     <RouterLink to="/" class="brand" aria-label="Ke dashboard">
       <span class="brand-mark">T</span>
-      <span class="brand-name">TEP <span>Practice</span></span>
+      <span class="brand-name">TEXO <span>TEP Exercise Online</span></span>
     </RouterLink>
+
+    <nav class="app-nav" aria-label="Navigasi utama">
+      <RouterLink to="/" class="app-nav-link" exact-active-class="is-active">Dashboard</RouterLink>
+      <RouterLink to="/plan" class="app-nav-link" active-class="is-active">Rencanaku</RouterLink>
+      <RouterLink to="/learn" class="app-nav-link" active-class="is-active">Belajar</RouterLink>
+      <RouterLink to="/full-test" class="app-nav-link" active-class="is-active">Full Test</RouterLink>
+    </nav>
 
     <div class="account-area">
       <button
@@ -62,6 +69,7 @@ async function signOut() {
           <span>@{{ username }} · {{ user.email }}</span>
         </div>
         <RouterLink to="/" role="menuitem" @click="menuOpen = false">Dashboard</RouterLink>
+        <RouterLink to="/plan" role="menuitem" @click="menuOpen = false">Rencanaku</RouterLink>
         <RouterLink to="/learn" role="menuitem" @click="menuOpen = false">Belajar</RouterLink>
         <RouterLink to="/profile" role="menuitem" @click="menuOpen = false">Atur Profil</RouterLink>
         <button type="button" role="menuitem" @click="signOut">Keluar</button>
@@ -71,5 +79,32 @@ async function signOut() {
 </template>
 
 <style scoped>
-.app-header{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:#fff;border-bottom:1px solid #e9eef5;box-shadow:0 4px 20px #102a4b08}.brand{display:inline-flex;align-items:center;gap:11px;color:#18243a;text-decoration:none}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#1e40af,#3567cf);color:white;font-size:20px;font-weight:800;box-shadow:0 5px 12px #2349aa30}.brand-name{font-size:16px;font-weight:800;letter-spacing:-.03em}.brand-name span{color:#718096;font-weight:500}.account-area{position:relative}.account-trigger{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border:1px solid #e3e9f1;border-radius:14px;background:#fff;color:#273449;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}.account-trigger:hover,.account-trigger[aria-expanded=true]{border-color:#b8c8e5;box-shadow:0 4px 14px #2349aa10}.account-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eaf0ff;color:#2349aa;font-size:15px;font-weight:800}.account-copy{display:grid;gap:1px;min-width:100px}.account-copy strong{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.account-copy small{color:#8995a7;font-size:11px}.chevron{width:17px;height:17px;margin-left:4px;color:#77849a;transition:transform .2s}.chevron-open{transform:rotate(180deg)}.account-menu{position:absolute;top:calc(100% + 10px);right:0;width:240px;padding:8px;background:#fff;border:1px solid #e5eaf1;border-radius:15px;box-shadow:0 18px 42px #102a4b1a}.menu-identity{display:grid;gap:4px;padding:12px 12px 14px;border-bottom:1px solid #edf1f6}.menu-identity strong{font-size:13px;color:#1f2b40}.menu-identity span{overflow:hidden;text-overflow:ellipsis;color:#78859a;font-size:12px;white-space:nowrap}.account-menu a,.account-menu button{width:100%;display:block;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#38465c;text-align:left;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}.account-menu a:hover,.account-menu button:hover{background:#f4f7fc}.account-menu button{color:#bf3e4c}@media(max-width:540px){.app-header{height:68px;padding:0 16px}.account-trigger{gap:7px}.account-copy{min-width:0}.account-copy strong{max-width:100px}.account-copy small{display:none}.account-avatar{width:34px;height:34px}.brand-name{font-size:14px}.brand-mark{width:34px;height:34px}}
+.app-header{height:72px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,5vw,72px);background:color-mix(in srgb,#fff 78%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--tx-line)}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--tx-ink);text-decoration:none}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--tx-grad);color:#fff;font-family:var(--tx-display);font-size:20px;font-weight:800;box-shadow:0 6px 16px -4px #5b4bff80,inset 0 1px #ffffff40;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.brand-name{display:grid;font-family:var(--tx-display);font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.brand-name span{color:var(--tx-muted);font-family:var(--tx-sans);font-size:10px;font-weight:600;letter-spacing:.02em}
+.app-nav{display:flex;gap:4px;margin:0 auto;padding:4px;border:1px solid var(--tx-line);border-radius:999px;background:#ffffffb0}
+.app-nav-link{padding:8px 16px;border-radius:999px;color:var(--tx-muted);font-size:13px;font-weight:600;text-decoration:none;transition:color .2s,background .2s}
+.app-nav-link:hover{color:var(--tx-ink);background:var(--tx-soft)}
+.app-nav-link.is-active{background:var(--tx-ink);color:#fff;box-shadow:0 4px 12px -4px #0c123080}
+.account-area{position:relative}
+.account-trigger{display:flex;align-items:center;gap:10px;padding:5px 10px 5px 5px;border:1px solid var(--tx-line);border-radius:999px;background:#fff;color:var(--tx-ink);text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.account-trigger:hover,.account-trigger[aria-expanded=true]{border-color:#c9c3ff;box-shadow:0 6px 18px -6px #5b4bff40}
+.account-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tx-grad);color:#fff;font-size:14px;font-weight:800}
+.account-copy{display:grid;gap:1px;min-width:90px}
+.account-copy strong{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.account-copy small{color:var(--tx-muted);font-size:11px}
+.chevron{width:17px;height:17px;color:var(--tx-muted);transition:transform .2s}
+.chevron-open{transform:rotate(180deg)}
+.account-menu{position:absolute;top:calc(100% + 10px);right:0;width:250px;padding:8px;background:#fff;border:1px solid var(--tx-line);border-radius:18px;box-shadow:0 24px 48px -12px #0c123033;animation:tx-pop .18s ease-out}
+.menu-identity{display:grid;gap:4px;padding:12px 12px 14px;border-bottom:1px solid var(--tx-line)}
+.menu-identity strong{font-size:13px;color:var(--tx-ink)}
+.menu-identity span{overflow:hidden;text-overflow:ellipsis;color:var(--tx-muted);font-size:12px;white-space:nowrap}
+.account-menu a,.account-menu button{width:100%;display:block;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--tx-ink-2);text-align:left;text-decoration:none;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.account-menu a:hover,.account-menu button:hover{background:var(--tx-soft)}
+.account-menu button{color:#d63c4f}
+@media(max-width:760px){.app-nav{display:none}.app-header{justify-content:space-between}}
+@media(max-width:540px){.app-header{height:64px}.account-copy{min-width:0}.account-copy strong{max-width:90px}.account-copy small{display:none}.brand-name span{display:none}}
 </style>

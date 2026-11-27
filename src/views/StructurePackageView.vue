@@ -1,6 +1,7 @@
 <script setup>
 import logo from '../assets/logo.png'
 import AccountMenu from '../components/AccountMenu.vue'
+import SkillIcon from '../components/SkillIcon.vue'
 import { useRouter } from 'vue-router'
 
 import '../assets/structure.css'
@@ -79,9 +80,7 @@ const openPackage = packageId => {
           @click="openPackage(pkg.id)"
         >
 
-          <div class="package-icon">
-            📝
-          </div>
+          <div class="package-icon"><SkillIcon name="structure" :size="24" /></div>
 
           <h3>
             {{ pkg.title }}

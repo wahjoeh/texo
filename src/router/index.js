@@ -15,6 +15,8 @@ import LoginView from '../views/LoginView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import LearnView from '../views/LearnView.vue'
 import LearnPathView from '../views/LearnPathView.vue'
+import PlanView from '../views/PlanView.vue'
+import ReviewView from '../views/ReviewView.vue'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
 const router = createRouter({
@@ -23,9 +25,11 @@ const router = createRouter({
   routes: [
     { path: '/login', component: LoginView },
     { path: '/profile', component: ProfileView, meta: { requiresAuth: true } },
+    { path: '/plan', component: PlanView, meta: { requiresAuth: true } },
+    { path: '/plan/review', component: ReviewView, meta: { requiresAuth: true } },
     { path: '/learn', component: LearnView, meta: { requiresAuth: true } },
-    { path: '/learn/:skill', component: LearnPathView, meta: { requiresAuth: true } },
-    { path: '/learn/:skill/:lessonId', component: LearnPathView, meta: { requiresAuth: true } },
+    { path: '/learn/:skill', component: LearnPathView, meta: { requiresAuth: true, hasPageHeader: true } },
+    { path: '/learn/:skill/:lessonId', component: LearnPathView, meta: { requiresAuth: true, hasPageHeader: true } },
     {
       path: '/',
       component: HomeView, meta: { requiresAuth: true }

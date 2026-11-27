@@ -1,4 +1,5 @@
 <script setup>
+import SkillIcon from '../components/SkillIcon.vue'
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabase'
@@ -132,7 +133,7 @@ async function changePassword() {
     <div class="profile-content">
       <RouterLink to="/" class="profile-back">← Kembali ke dashboard</RouterLink>
       <div class="profile-heading">
-        <span class="profile-heading-icon">⚙</span>
+        <span class="profile-heading-icon"><SkillIcon name="spark" :size="24" /></span>
         <div>
           <span class="profile-eyebrow">PENGATURAN AKUN</span>
           <h1>Atur Profil</h1>
@@ -145,7 +146,7 @@ async function changePassword() {
       <template v-else>
         <section class="profile-card">
           <div class="profile-card-heading">
-            <div class="profile-card-icon">👤</div>
+            <div class="profile-card-icon"><SkillIcon name="user" :size="20" /></div>
             <div>
               <h2>Informasi profil</h2>
               <p>Email akun tidak dapat diubah dari halaman ini.</p>
@@ -173,7 +174,7 @@ async function changePassword() {
 
         <section class="profile-card">
           <div class="profile-card-heading">
-            <div class="profile-card-icon password-icon">🔒</div>
+            <div class="profile-card-icon password-icon"><SkillIcon name="lock" :size="20" /></div>
             <div>
               <h2>Ubah kata sandi</h2>
               <p>Konfirmasi dengan kata sandi saat ini sebelum menggantinya.</p>

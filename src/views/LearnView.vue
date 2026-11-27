@@ -1,4 +1,5 @@
 <script setup>
+import SkillIcon from '../components/SkillIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabase'
@@ -11,7 +12,9 @@ const loading = ref(true)
 const progressError = ref('')
 const completedBySkill = ref({})
 const totalLessons = computed(() => learningPaths.reduce((total, path) => total + path.lessons.length, 0))
-const totalCompleted = computed(() => Object.values(completedBySkill.value).reduce((total, lessons) => total + lessons.length, 0))
+// Only count progress for lessons that still exist in the curriculum.
+const completedFor = path => (completedBySkill.value[path.id] ?? []).filter(id => path.lessons.some(lesson => lesson.id === id))
+const totalCompleted = computed(() => learningPaths.reduce((total, path) => total + completedFor(path).length, 0))
 
 onMounted(async () => {
   if (!supabase) {
@@ -42,7 +45,7 @@ onMounted(async () => {
 })
 
 function progressFor(path) {
-  const complete = completedBySkill.value[path.id]?.length ?? 0
+  const complete = completedFor(path).length
   return { complete, percent: Math.round((complete / path.lessons.length) * 100) }
 }
 
@@ -75,7 +78,7 @@ function continuePath(path) {
         <p v-if="progressError" class="learn-error" role="alert">{{ progressError }}</p>
         <div class="learn-path-grid">
           <article v-for="path in learningPaths" :key="path.id" class="learn-path-card" :class="`learn-${path.color}`">
-            <div class="learn-path-top"><span class="learn-path-icon">{{ path.icon }}</span><span class="learn-path-tag">{{ path.lessons.length }} materi</span></div>
+            <div class="learn-path-top"><span class="learn-path-icon"><SkillIcon :name="path.id" :size="22" /></span><span class="learn-path-tag">{{ path.lessons.length }} materi</span></div>
             <h3>{{ path.title }}</h3>
             <p>{{ path.description }}</p>
             <div class="learn-path-progress-copy"><span>Progres</span><strong>{{ loading ? '…' : `${progressFor(path).complete}/${path.lessons.length}` }}</strong></div>

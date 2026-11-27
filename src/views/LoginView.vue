@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
+import SkillIcon from '../components/SkillIcon.vue'
 
 const router = useRouter()
 const mode = ref('login')
@@ -73,17 +74,17 @@ async function submit() {
   <main class="auth-page">
     <div class="auth-layout">
       <aside class="auth-showcase">
-        <div class="auth-brand"><span class="auth-brand-mark">T</span><span>TEP <b>Practice</b></span></div>
+        <div class="auth-brand"><span class="auth-brand-mark">T</span><span>TEXO <b>TEP Exercise Online</b></span></div>
         <div class="auth-showcase-copy">
           <span class="auth-showcase-kicker"><i /> TOEFL ITP PREPARATION</span>
           <h2>Belajar terarah.<br>Melangkah lebih yakin.</h2>
           <p>Latih setiap skill, ikuti perkembanganmu, dan siapkan diri untuk skor TOEFL yang lebih baik.</p>
         </div>
         <div class="auth-skill-grid" aria-hidden="true">
-          <div><span>🎧</span><b>Listening</b></div>
-          <div><span>✍️</span><b>Structure</b></div>
-          <div><span>📖</span><b>Reading</b></div>
-          <div><span>🏆</span><b>Full Test</b></div>
+          <div><span><SkillIcon name="listening" :size="18" /></span><b>Listening</b></div>
+          <div><span><SkillIcon name="structure" :size="18" /></span><b>Structure</b></div>
+          <div><span><SkillIcon name="reading" :size="18" /></span><b>Reading</b></div>
+          <div><span><SkillIcon name="full-test" :size="18" /></span><b>Full Test</b></div>
         </div>
         <div class="auth-showcase-foot"><span class="auth-foot-dot" /> Progres belajarmu tersimpan di satu tempat</div>
         <span class="auth-orbit auth-orbit-one" /><span class="auth-orbit auth-orbit-two" />
@@ -92,7 +93,7 @@ async function submit() {
       <section class="auth-card">
         <div class="auth-card-heading">
           <div class="auth-mark">T</div>
-          <div><p class="auth-eyebrow">AKUN TEP PRACTICE</p><h1>{{ isSignup ? 'Buat akun' : 'Selamat datang kembali' }}</h1></div>
+          <div><p class="auth-eyebrow">AKUN TEXO</p><h1>{{ isSignup ? 'Buat akun' : 'Selamat datang kembali' }}</h1></div>
         </div>
         <p class="auth-intro">{{ isSignup ? 'Daftar dengan email aktif untuk verifikasi akun.' : 'Masuk dengan email atau username.' }}</p>
 

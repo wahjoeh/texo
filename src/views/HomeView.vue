@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabase'
 import { getNextToeflRank, getToeflRank } from '../utils/toeflRanks'
+import SkillIcon from '../components/SkillIcon.vue'
+import PlanSummaryCard from '../components/PlanSummaryCard.vue'
 import '../assets/home.css'
 import '../assets/home-test-theme.css'
 
@@ -133,14 +135,27 @@ function openSection(id) {
   <main class="dashboard-page">
     <div class="dashboard-content">
       <section class="welcome-panel">
+        <span class="hero-blob hero-blob-a" aria-hidden="true" />
+        <span class="hero-blob hero-blob-b" aria-hidden="true" />
+        <span class="hero-blob hero-blob-c" aria-hidden="true" />
         <div class="welcome-copy">
           <span class="welcome-kicker"><span class="status-dot" /> RUANG LATIHAN TOEFL ITP</span>
-          <h1>Halo, {{ displayName }} <span class="wave">👋</span></h1>
+          <h1>Halo, <span class="hero-name">{{ displayName }}</span> <span class="wave">👋</span></h1>
           <p>Siap meningkatkan skor TOEFL-mu? Pilih bagian latihan atau mulai simulasi lengkap hari ini.</p>
-          <button class="welcome-action" type="button" @click="openSection('full-test')">
-            Mulai simulasi penuh
-            <span aria-hidden="true">→</span>
-          </button>
+          <div class="welcome-actions">
+            <button class="welcome-action" type="button" @click="openSection('full-test')">
+              Mulai simulasi penuh
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="welcome-action-ghost" type="button" @click="openSection('learn')">
+              Buka learning path
+            </button>
+          </div>
+          <ul class="welcome-facts" aria-label="Ringkasan">
+            <li><strong>3</strong> skill TOEFL ITP</li>
+            <li><strong>8</strong> paket soal</li>
+            <li><strong>Ranking</strong> tiap bulan</li>
+          </ul>
         </div>
         <div class="welcome-illustration" :aria-label="`Rank ${displayedFullTestRank.name}`">
           <div class="orbit orbit-one" />
@@ -165,6 +180,8 @@ function openSection(id) {
         </div>
       </section>
 
+      <PlanSummaryCard />
+
       <section class="latest-scores-section" aria-label="Skor terbaru">
         <div class="score-heading">
           <div>
@@ -181,7 +198,7 @@ function openSection(id) {
             :class="`latest-score-${kind.color}`"
           >
             <div class="latest-score-top">
-              <span class="latest-score-icon">{{ kind.icon }}</span>
+              <span class="latest-score-icon"><SkillIcon :name="kind.id" :size="18" /></span>
               <span class="latest-score-label">{{ kind.label }}</span>
             </div>
             <div class="latest-score-value">
@@ -285,7 +302,7 @@ function openSection(id) {
             @click="openSection(section.id)"
           >
             <span class="practice-topline">
-              <span class="practice-icon">{{ section.icon }}</span>
+              <span class="practice-icon"><SkillIcon :name="section.id" :size="22" /></span>
               <span class="practice-number">{{ section.number }}</span>
             </span>
             <span class="practice-title">{{ section.title }}</span>
@@ -300,7 +317,7 @@ function openSection(id) {
       </div>
 
       <footer class="dashboard-footer">
-        <span>TEP Practice · TOEFL ITP Simulation</span>
+        <span>TEXO · TEP Exercise Online</span>
         <span>Belajar sedikit demi sedikit, hasilnya terasa.</span>
       </footer>
     </div>
