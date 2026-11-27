@@ -18,14 +18,14 @@ const form = ref({ score: 500, examDate: '', dailyMinutes: 30 })
 
 const target = computed(() => readTarget(data.value.user))
 const hasTarget = computed(() => !!target.value.score)
-const stats = computed(() => lessonStats(data.value.answers, data.value.completed))
+const stats = computed(() => lessonStats(data.value.answers, data.value.completed, data.value.pkgAnswers))
 const queue = computed(() => reviewQueue(data.value))
 const weak = computed(() => weakLessons(stats.value).slice(0, 4))
 const plan = computed(() => buildDailyPlan(data.value, { stats: stats.value, queue: queue.value, target: target.value }))
 const planMinutes = computed(() => Math.round(plan.value.filter(task => task.kind !== 'test').reduce((sum, task) => sum + task.minutes, 0)))
 const estimate = computed(() => estimateScore(data.value.scores))
 const daysLeft = computed(() => daysUntil(target.value.examDate))
-const totalAnswered = computed(() => (data.value.answers ?? []).length)
+const totalAnswered = computed(() => (data.value.answers ?? []).length + (data.value.pkgAnswers ?? []).length)
 const today = new Date().toISOString().slice(0, 10)
 
 // ITP scale 310–677 → percentage for the gauge
@@ -57,7 +57,6 @@ const percent = value => (value === null || value === undefined ? '—' : `${Mat
 const accuracyTone = value => (value === null ? 'none' : value >= 0.8 ? 'good' : value >= 0.6 ? 'mid' : 'low')
 const formatDate = value => new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(value))
 const taskIcon = { review: '↻', weak: '⚑', new: '✦', test: '⏱' }
-const practiceLink = item => `/learn/${item.skill}/${item.lesson.id}?mode=practice`
 </script>
 
 <template>
@@ -176,10 +175,10 @@ const practiceLink = item => `/learn/${item.skill}/${item.lesson.id}?mode=practi
               <span class="plan-weak-icon"><SkillIcon :name="item.skill" :size="16" /></span>
               <div>
                 <strong>{{ item.lesson.title }}</strong>
-                <small>{{ skillLabels[item.skill] }} · {{ item.correct }}/{{ item.answered }} benar</small>
+                <small>{{ skillLabels[item.skill] }} · {{ item.right }}/{{ item.attempted }} benar</small>
               </div>
               <span class="plan-acc" :class="`tone-${accuracyTone(item.accuracy)}`">{{ percent(item.accuracy) }}</span>
-              <RouterLink :to="practiceLink(item)" class="plan-link">Latih</RouterLink>
+              <RouterLink :to="item.to" class="plan-link">Latih</RouterLink>
             </li>
           </ul>
           <p v-else class="plan-muted">{{ totalAnswered ? 'Tidak ada materi di bawah 80%. Mantap!' : 'Kerjakan latihan di learning path dulu — analisis muncul setelah kamu menjawab beberapa soal.' }}</p>
@@ -199,19 +198,19 @@ const practiceLink = item => `/learn/${item.skill}/${item.lesson.id}?mode=practi
               <span class="plan-acc" :class="`tone-${accuracyTone(skill.accuracy)}`">{{ percent(skill.accuracy) }}</span>
             </header>
             <ul>
-              <li v-for="item in skill.lessons" :key="item.lesson.id">
-                <RouterLink :to="item.answered ? practiceLink(item) : `/learn/${item.skill}/${item.lesson.id}`" class="plan-row">
+              <li v-for="item in [...skill.lessons, ...skill.extras]" :key="item.lesson.id">
+                <RouterLink :to="item.to" class="plan-row" :class="{ 'plan-row-pkg': item.fromPackages }">
                   <span class="plan-row-title">
                     <i v-if="item.done" class="plan-done" title="Materi selesai">✓</i>{{ item.lesson.title }}
                   </span>
                   <span class="plan-bar"><span :class="`tone-${accuracyTone(item.accuracy)}`" :style="{ width: `${item.accuracy === null ? 0 : Math.max(4, item.accuracy * 100)}%` }" /></span>
-                  <span class="plan-row-meta">{{ item.answered ? percent(item.accuracy) : 'belum' }}</span>
+                  <span class="plan-row-meta" :title="item.pkgAnswered ? `${item.answered} soal materi + ${item.pkgAnswered} soal paket/Full Test` : ''">{{ item.attempted ? percent(item.accuracy) : 'belum' }}</span>
                 </RouterLink>
               </li>
             </ul>
           </article>
         </div>
-        <p class="plan-muted plan-legend"><span class="dot tone-good" /> ≥ 80% kuat <span class="dot tone-mid" /> 60–79% cukup <span class="dot tone-low" /> &lt; 60% perlu latihan. Akurasi dihitung dari jawaban terakhirmu di tiap soal.</p>
+        <p class="plan-muted plan-legend"><span class="dot tone-good" /> ≥ 80% kuat <span class="dot tone-mid" /> 60–79% cukup <span class="dot tone-low" /> &lt; 60% perlu latihan. Akurasi menggabungkan jawaban terakhirmu di soal materi, paket latihan, dan Full Test (dikelompokkan per tipe soal).</p>
       </section>
     </div>
   </main>

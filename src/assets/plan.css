@@ -164,3 +164,4 @@
   .plan-review-head { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .plan-skeleton { animation: none; } }
+.plan-row-pkg .plan-row-title { font-style: italic; }

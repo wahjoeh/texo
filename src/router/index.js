@@ -1,22 +1,23 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from '../views/HomeView.vue'
-import ReadingPackageView from '../views/ReadingPackageView.vue'
-import ReadingView from '../views/ReadingView.vue'
-import ListeningPackageView from '../views/ListeningPackageView.vue'
-import ListeningView from '../views/ListeningView.vue'
-import StructurePackageView from '../views/StructurePackageView.vue'
-import StructureView from '../views/StructureView.vue'
-import FullTestPackageView from '../views/FullTestPackageView.vue'
-import FullTestView from '../views/FullTestView.vue'
-import ResultView from '../views/ResultView.vue'
-import FullResultView from '../views/FullResultView.vue'
+const ReadingPackageView = () => import('../views/ReadingPackageView.vue')
+const ReadingView = () => import('../views/ReadingView.vue')
+const ListeningPackageView = () => import('../views/ListeningPackageView.vue')
+const ListeningView = () => import('../views/ListeningView.vue')
+const StructurePackageView = () => import('../views/StructurePackageView.vue')
+const StructureView = () => import('../views/StructureView.vue')
+const FullTestPackageView = () => import('../views/FullTestPackageView.vue')
+const FullTestView = () => import('../views/FullTestView.vue')
+const ResultView = () => import('../views/ResultView.vue')
+const FullResultView = () => import('../views/FullResultView.vue')
 import LoginView from '../views/LoginView.vue'
-import ProfileView from '../views/ProfileView.vue'
-import LearnView from '../views/LearnView.vue'
-import LearnPathView from '../views/LearnPathView.vue'
-import PlanView from '../views/PlanView.vue'
-import ReviewView from '../views/ReviewView.vue'
+const ProfileView = () => import('../views/ProfileView.vue')
+const LearnView = () => import('../views/LearnView.vue')
+const LearnPathView = () => import('../views/LearnPathView.vue')
+const PlanView = () => import('../views/PlanView.vue')
+const ReviewView = () => import('../views/ReviewView.vue')
+const TestReviewView = () => import('../views/TestReviewView.vue')
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
 const router = createRouter({
@@ -27,6 +28,7 @@ const router = createRouter({
     { path: '/profile', component: ProfileView, meta: { requiresAuth: true } },
     { path: '/plan', component: PlanView, meta: { requiresAuth: true } },
     { path: '/plan/review', component: ReviewView, meta: { requiresAuth: true } },
+    { path: '/pembahasan', component: TestReviewView, meta: { requiresAuth: true } },
     { path: '/learn', component: LearnView, meta: { requiresAuth: true } },
     { path: '/learn/:skill', component: LearnPathView, meta: { requiresAuth: true, hasPageHeader: true } },
     { path: '/learn/:skill/:lessonId', component: LearnPathView, meta: { requiresAuth: true, hasPageHeader: true } },

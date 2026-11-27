@@ -120,12 +120,15 @@ onMounted(async () => {
 
       </div>
 
-      <button
-        class="home-btn"
-        @click="goHome"
-      >
-        Back To Home
-      </button>
+      <div class="result-actions">
+        <RouterLink :to="`/pembahasan?sections=${section}`" class="home-btn review-btn">Lihat pembahasan per soal</RouterLink>
+        <button
+          class="home-btn"
+          @click="goHome"
+        >
+          Back To Home
+        </button>
+      </div>
 
     </div>
 

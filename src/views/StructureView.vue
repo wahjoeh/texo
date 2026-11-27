@@ -1,4 +1,5 @@
 <script setup>
+import { finishSection } from '../lib/testReview'
 import logo from '../assets/logo.png'
 import AccountMenu from '../components/AccountMenu.vue'
 
@@ -178,6 +179,8 @@ const goToQuestion = index => {
 }
 
 const submitTest = () => {
+  finishSection('structure', route.params.packageId, questions.map(question => ({ id: question.id, type: question.type, question: question.question, html: question.html, options: question.options, answer: question.answer, chosen: answers.value[question.id] ?? null })))
+
 
   let correct = 0
 

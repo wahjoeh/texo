@@ -7,7 +7,7 @@ const data = ref({})
 const target = computed(() => readTarget(data.value.user))
 const queue = computed(() => reviewQueue(data.value))
 const plan = computed(() => buildDailyPlan(data.value, {
-  stats: lessonStats(data.value.answers, data.value.completed),
+  stats: lessonStats(data.value.answers, data.value.completed, data.value.pkgAnswers),
   queue: queue.value,
   target: target.value,
 }))

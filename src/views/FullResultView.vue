@@ -196,12 +196,15 @@ onMounted(async () => {
 
       </div>
 
-      <RouterLink
-        to="/"
-        class="home-btn"
-      >
-        Back To Home
-      </RouterLink>
+      <div class="result-actions">
+        <RouterLink to="/pembahasan?sections=listening,structure,reading" class="home-btn review-btn">Lihat pembahasan per soal</RouterLink>
+        <RouterLink
+          to="/"
+          class="home-btn"
+        >
+          Back To Home
+        </RouterLink>
+      </div>
 
     </div>
 

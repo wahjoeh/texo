@@ -1,4 +1,5 @@
 <script setup>
+import { finishSection } from '../lib/testReview'
 import logo from '../assets/logo.png'
 import AccountMenu from '../components/AccountMenu.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
@@ -154,6 +155,8 @@ const goToQuestion = index => {
 }
 
 const submitTest = () => {
+  finishSection('reading', route.params.packageId, readingSections.flatMap(section => (section.questions || []).map(question => ({ id: question.id, sectionId: section.id, question: question.question, options: question.options, answer: question.answer, chosen: answers.value[question.id] ?? null }))), readingSections.map(section => ({ id: section.id, passage: section.passage })))
+
 
   let correct = 0
 

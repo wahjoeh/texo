@@ -612,3 +612,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* result pages: review + home buttons */
+.result-actions { display: grid; gap: 10px; margin-top: 25px; }
+.result-actions .home-btn { margin-top: 0; display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; }
+.result-actions .review-btn { background: var(--tx-lime); color: var(--tx-ink); box-shadow: 0 6px 16px #a4c21a33; }
+.result-actions .review-btn:hover { background: #c8f02e; color: var(--tx-ink); }

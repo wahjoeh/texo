@@ -1,4 +1,5 @@
 <script setup>
+import { finishSection } from '../lib/testReview'
 import logo from '../assets/logo.png'
 import AccountMenu from '../components/AccountMenu.vue'
 
@@ -220,6 +221,8 @@ const goToQuestion = index => {
 const router = useRouter()
 
 const submitTest = () => {
+  finishSection('listening', route.params.packageId, questions.map(question => ({ id: question.id, question: question.question, options: question.options, answer: question.answer, chosen: answers.value[question.id] ?? null })))
+
 
   let correct = 0
 

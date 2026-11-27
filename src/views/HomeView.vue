@@ -1,10 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabase'
 import { getNextToeflRank, getToeflRank } from '../utils/toeflRanks'
 import SkillIcon from '../components/SkillIcon.vue'
-import PlanSummaryCard from '../components/PlanSummaryCard.vue'
+const PlanSummaryCard = defineAsyncComponent(() => import('../components/PlanSummaryCard.vue'))
 import '../assets/home.css'
 import '../assets/home-test-theme.css'
 

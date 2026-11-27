@@ -2,6 +2,7 @@
 import { supabase } from './supabase'
 import { learningPaths } from '../data/learningPaths'
 import { learningQuestions } from '../data/learningQuestions'
+import { packageTypes, parsePackageQuestionId } from './testReview'
 
 const DAY = 24 * 60 * 60 * 1000
 // days until the next review once a question reaches box 1..4
@@ -38,6 +39,8 @@ export async function loadStudyData() {
   return {
     user,
     answers: (answers.data ?? []).filter(row => questionIndex.has(row.question_id)),
+    // answers from practice packages / Full Test, tagged with a question type
+    pkgAnswers: (answers.data ?? []).map(row => ({ ...row, meta: parsePackageQuestionId(row.question_id) })).filter(row => row.meta),
     answersError: answers.error,
     completed,
     scores: Object.fromEntries((scores.data ?? []).map(row => [row.test_type, row])),
@@ -47,34 +50,66 @@ export async function loadStudyData() {
 }
 
 // ── Weakness analysis ────────────────────────────────────────────
-export function lessonStats(answers = [], completed = {}) {
+export function lessonStats(answers = [], completed = {}, pkgAnswers = []) {
   const byId = new Map(answers.map(row => [row.question_id, row]))
+  const pkgByType = {}
+  for (const row of pkgAnswers) {
+    const key = `${row.meta.skill}:${row.meta.type}`
+    pkgByType[key] ??= { answered: 0, correct: 0 }
+    pkgByType[key].answered += 1
+    if (row.is_correct) pkgByType[key].correct += 1
+  }
+  const finish = item => ({
+    ...item,
+    accuracy: item.answered + item.pkgAnswered ? (item.correct + item.pkgCorrect) / (item.answered + item.pkgAnswered) : null,
+    attempted: item.answered + item.pkgAnswered,
+    right: item.correct + item.pkgCorrect,
+  })
+
   return learningPaths.map(path => {
     const lessons = path.lessons.map(lesson => {
       const questions = learningQuestions[path.id]?.[lesson.id] ?? []
       const rows = questions.map(question => byId.get(question.id)).filter(Boolean)
-      const correct = rows.filter(row => row.is_correct).length
-      return {
+      const pkg = pkgByType[`${path.id}:${lesson.id}`] ?? { answered: 0, correct: 0 }
+      return finish({
         skill: path.id,
         lesson,
+        to: `/learn/${path.id}/${lesson.id}${rows.length ? '?mode=practice' : ''}`,
         total: questions.length,
         answered: rows.length,
-        correct,
-        accuracy: rows.length ? correct / rows.length : null,
+        correct: rows.filter(row => row.is_correct).length,
+        pkgAnswered: pkg.answered,
+        pkgCorrect: pkg.correct,
         done: (completed[path.id] ?? []).includes(lesson.id),
-      }
+      })
     })
-    const answered = lessons.reduce((sum, item) => sum + item.answered, 0)
-    const correct = lessons.reduce((sum, item) => sum + item.correct, 0)
-    return { path, lessons, answered, correct, accuracy: answered ? correct / answered : null }
+    // package question types that are not a single lesson (e.g. Listening Part A)
+    const extras = Object.entries(packageTypes)
+      .filter(([key, type]) => type.skill === path.id && pkgByType[`${path.id}:${key}`])
+      .map(([key, type]) => finish({
+        skill: path.id,
+        lesson: { id: key, title: type.title },
+        to: type.to,
+        total: 0,
+        answered: 0,
+        correct: 0,
+        pkgAnswered: pkgByType[`${path.id}:${key}`].answered,
+        pkgCorrect: pkgByType[`${path.id}:${key}`].correct,
+        done: false,
+        fromPackages: true,
+      }))
+    const all = [...lessons, ...extras]
+    const attempted = all.reduce((sum, item) => sum + item.attempted, 0)
+    const right = all.reduce((sum, item) => sum + item.right, 0)
+    return { path, lessons, extras, attempted, accuracy: attempted ? right / attempted : null }
   })
 }
 
 export function weakLessons(stats) {
   return stats
-    .flatMap(skill => skill.lessons)
-    .filter(item => item.answered >= 2 && item.accuracy < 0.8)
-    .sort((a, b) => a.accuracy - b.accuracy || b.answered - a.answered)
+    .flatMap(skill => [...skill.lessons, ...skill.extras])
+    .filter(item => item.attempted >= 3 && item.accuracy < 0.8)
+    .sort((a, b) => a.accuracy - b.accuracy || b.attempted - a.attempted)
 }
 
 // ── Spaced review ───────────────────────────────────────────────
@@ -191,7 +226,7 @@ export function buildDailyPlan(data, { stats, queue, target }) {
 
   const weak = weakLessons(stats)[0]
   if (weak) {
-    tasks.push({ id: `weak-${weak.lesson.id}`, kind: 'weak', title: `Perkuat: ${weak.lesson.title}`, detail: `${skillLabels[weak.skill]} · akurasi ${Math.round(weak.accuracy * 100)}%. Baca ulang ringkasannya lalu kerjakan latihannya lagi.`, to: `/learn/${weak.skill}/${weak.lesson.id}`, minutes: 10 })
+    tasks.push({ id: `weak-${weak.lesson.id}`, kind: 'weak', title: `Perkuat: ${weak.lesson.title}`, detail: `${skillLabels[weak.skill]} · akurasi ${Math.round(weak.accuracy * 100)}% dari ${weak.attempted} soal. Baca ulang materinya lalu kerjakan latihannya lagi.`, to: weak.to.replace('?mode=practice', ''), minutes: 10 })
   }
 
   // new material from the skill with the least progress (or lowest accuracy)
