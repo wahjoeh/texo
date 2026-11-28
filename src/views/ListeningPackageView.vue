@@ -57,6 +57,7 @@ const openPackage = packageId => {
   <div class="package-page">
 
     <div class="package-wrapper">
+      <RouterLink to="/" class="tx-back-link">← Kembali ke Dashboard</RouterLink>
 
       <h2 class="page-title">
         Pilih Paket Soal Listening
