@@ -618,3 +618,13 @@ body {
 .result-actions .home-btn { margin-top: 0; display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; }
 .result-actions .review-btn { background: var(--tx-lime); color: var(--tx-ink); box-shadow: 0 6px 16px #a4c21a33; }
 .result-actions .review-btn:hover { background: #c8f02e; color: var(--tx-ink); }
+
+/* back link on package pages */
+.tx-back-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+  padding: 8px 14px; border: 1px solid var(--tx-line); border-radius: 999px; background: #fff;
+  color: var(--tx-ink-2); font: 700 13.5px var(--tx-sans); text-decoration: none;
+  box-shadow: var(--tx-shadow-sm); transition: color .15s, transform .15s var(--tx-ease);
+}
+.tx-back-link:hover { color: var(--tx-brand); transform: translateX(-2px); }
+.hero-card > .tx-back-link { display: flex; width: max-content; margin: 0 0 8px; white-space: nowrap; }

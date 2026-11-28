@@ -55,6 +55,7 @@ const startFullTest = () => {
   <div class="full-test-page">
 
     <div class="hero-card">
+      <RouterLink to="/full-test" class="tx-back-link">← Pilih paket lain</RouterLink>
 
       <div class="hero-icon">
         🎓
